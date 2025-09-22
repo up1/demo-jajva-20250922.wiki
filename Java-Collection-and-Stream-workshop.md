@@ -23,6 +23,8 @@ double revenue2 = orders.stream()
 
 
 ## 2. Top 3 customers by spend (PAID orders)
+
+With loop
 ```
 public List<Map.Entry<String, Double>> getTop3TopSpenders(List<Order> orders) {
         Map<String, Double> spendByCustomer = new HashMap<>();
@@ -42,6 +44,21 @@ public List<Map.Entry<String, Double>> getTop3TopSpenders(List<Order> orders) {
 
         return top3;
 }
+```
+
+With stream
+```
+List<Map.Entry<String, Double>> top3v2 =
+    orders.stream()
+          .filter(o -> o.status() == Status.PAID)
+          .collect(Collectors.groupingBy(Order::customerId,
+                   Collectors.summingDouble(Order::total)))
+          .entrySet()
+          .stream()
+          .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
+          .limit(3)
+          .toList();
+
 ```
 
 ## 3. Find the earliest overdue NEW order
