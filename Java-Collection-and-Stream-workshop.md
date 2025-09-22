@@ -43,3 +43,25 @@ public List<Map.Entry<String, Double>> getTop3TopSpenders(List<Order> orders) {
         return top3;
 }
 ```
+
+## 3. Find the earliest overdue NEW order
+
+With loop
+```
+Order earliest = null;
+for (Order o : orders) {
+    if (o.isOverdue(today)) {
+        if (earliest == null || o.createdAt().isBefore(earliest.createdAt())) {
+            earliest = o;
+        }
+    }
+}
+```
+
+With Stream
+```
+Optional<Order> earliest2 =
+    orders.stream()
+          .filter(o -> o.isOverdue(today))
+          .min(Comparator.comparing(Order::createdAt));
+```
